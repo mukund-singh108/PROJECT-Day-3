@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Login Page</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background-color: #f4f7f6;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			height: 100vh;
+			margin: 0;
+		}
+
+		.login-container {
+			background-color: white;
+			padding: 30px 40px;
+			border-radius: 8px;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+			width: 300px;
+		}
+
+		.login-container h2 {
+			text-align: center;
+			margin-bottom: 20px;
+			color: #333;
+		}
+
+		.form-group {
+			margin-bottom: 15px;
+		}
+
+		.form-group label {
+			display: block;
+			margin-bottom: 5px;
+			color: #666;
+			font-size: 14px;
+		}
+
+		.form-group input {
+			width: 100%;
+			padding: 10px;
+			border: 1px solid #ccc;
+			border-radius: 4px;
+			box-sizing: border-box;
+		}
+
+		button {
+			width: 100%;
+			padding: 10px;
+			background-color: #007bff;
+			color: white;
+			border: none;
+			border-radius: 4px;
+			font-size: 16px;
+			cursor: pointer;
+			margin-top: 10px;
+			transition: background-color 0.3s;
+		}
+
+		button:hover {
+			background-color: #0056b3;
+		}
+
+		.error-message {
+			color: #d9534f;
+			background-color: #f2dede;
+			border: 1px solid #ebccd1;
+			padding: 10px;
+			border-radius: 4px;
+			margin-bottom: 15px;
+			text-align: center;
+			font-size: 14px;
+		}
+
+		/* New CSS for the Register Link */
+		.register-link {
+			text-align: center;
+			margin-top: 15px;
+			font-size: 14px;
+			color: #666;
+		}
+
+		.register-link a {
+			color: #007bff;
+			text-decoration: none;
+			font-weight: bold;
+		}
+
+		.register-link a:hover {
+			text-decoration: underline;
+		}
+	</style>
+</head>
+
+<body>
+
+	<div class="login-container">
+		<h2>Welcome Back</h2>
+
+		<div th:if="${error}" class="error-message">
+			<span th:text="${error}"></span>
+		</div>
+		<div th:if="${success}" style="color: #155724; background-color: #d4edda; border: 1px solid #c3e6cb; padding:
+		10px; border-radius: 4px; margin-bottom: 15px; text-align: center; font-size: 14px;">
+		<span th:text="${success}"></span>
+	</div>
+
+	<form action="/login" method="POST">
+		<div class="form-group">
+			<label for="username">Username</label>
+			<input type="text" id="username" name="username" required pattern="^[a-zA-Z0-9]+$"
+				title="Name must only contain letters and numbers" placeholder="Enter your username">
+		</div>
+
+		<div class="form-group">
+			<label for="password">Password</label>
+			<input type="password" id="password" name="password" required
+				pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).{4,16}$"
+				title="Password must be 4-16 characters and contain at least one uppercase letter, one lowercase letter, one number, and one special character."
+				placeholder="Enter your password">
+		</div>
+
+		<button type="submit">Login</button>
+	</form>
+
+	<!-- New Register Now Section -->
+	<div class="register-link">
+		Don't have an account? <a href="/register">Register Now</a>
+	</div>
+
+	</div>
+
+</body>
+
+</html>

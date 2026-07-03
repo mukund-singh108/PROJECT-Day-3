@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Management</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f7f6; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+        .main-card { width: 100%; max-width: 450px; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); background: white; }
+        .btn-menu { width: 100%; margin-bottom: 15px; font-weight: 500; padding: 12px; border-radius: 8px;}
+    </style>
+</head>
+<body>
+
+<div class="main-card text-center">
+    <h2 class="mb-4 text-primary fw-bold">Dashboard</h2>
+
+    <!-- Dynamic Messages -->
+    <div th:if="${error}" class="alert alert-danger shadow-sm" th:text="${error}"></div>
+    <div th:if="${success}" class="alert alert-success shadow-sm" th:text="${success}"></div>
+
+    <!-- Replaced forms with anchor tags for cleaner HTML while making the exact same GET request -->
+    <a href="/addUser" class="btn btn-primary btn-menu shadow-sm">Create User</a>
+    <a href="/getUsers" class="btn btn-info btn-menu text-white shadow-sm">Display Users</a>
+    <a href="/raiseSalary" class="btn btn-warning btn-menu text-dark shadow-sm">Raise Salary</a>
+    <a href="/exit" class="btn btn-danger btn-menu shadow-sm">Exit</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Raise Salary</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f7f6; padding-top: 50px; }
+        .form-card { max-width: 500px; margin: 0 auto; padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); background: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="form-card">
+        <h2 class="mb-4 text-center text-primary fw-bold">Raise Salary</h2>
+
+        <!-- Reused the nice Bootstrap alerts for errors/success here -->
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+        <form action="/raiseSalary" method="post">
+            <div class="mb-3">
+                <label class="form-label text-muted fw-bold">Employee ID:</label>
+                <input type="number" class="form-control bg-light" name="id" placeholder="Enter ID" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label text-muted fw-bold">Raise Percentage (%):</label>
+                <input type="number" class="form-control bg-light" name="raisePercent" min="1" placeholder="e.g. 10" required>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <button type="submit" class="btn btn-warning px-4 fw-bold shadow-sm">Apply Raise</button>
+                <a href="/Main" class="btn btn-secondary px-4 shadow-sm">Back</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
